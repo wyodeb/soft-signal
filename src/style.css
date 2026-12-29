@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
-/* Roboto Flex, latin subset, weight 300 with the opsz and GRAD axes (SIL Open Font License) */
+/* Instrument Sans, latin subset, the same face as tenty.dev (SIL Open Font License) */
 @font-face {
-  font-family: "Roboto Flex";
-  src: url("/fonts/roboto-flex-latin.woff2") format("woff2");
-  font-weight: 300;
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 
 @theme inline {
-  --font-signal: "Roboto Flex", system-ui, sans-serif;
+  --font-signal: "Instrument Sans", system-ui, sans-serif;
   --color-mist: #dfe5e3;
   --color-ink: #17312e;
-  --color-signal: #e4481f;
+  --color-signal: #22c7d6; /* Tenty's aqua: the pulse and the lantern */
+  --color-signal-ink: #087380; /* darker aqua, readable as text */
   --animate-signal: signal 5s ease-in-out var(--delay, 0s) infinite both;
-  --color-lantern: #22c7d6; /* Tenty's cyan */
   --animate-lantern: lantern 5s ease-in-out 1.26s infinite both;
 
-  /* GRAD thickens strokes without changing letter widths, so nothing shifts. */
+  /* An outline thickens the letters without changing their widths, so nothing shifts. */
   @keyframes signal {
-    0%, 36%, 100% { font-variation-settings: "GRAD" -200; color: var(--color-ink); }
-    14% { font-variation-settings: "GRAD" 150; color: var(--color-signal); }
+    0%, 36%, 100% { -webkit-text-stroke: 0em currentColor; color: var(--color-ink); }
+    14% { -webkit-text-stroke: 0.018em currentColor; color: var(--color-signal); }
   }
 
   /* Same 5s loop as the word, starting as the pulse leaves the last letter. */
