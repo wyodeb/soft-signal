@@ -14,18 +14,29 @@
   --color-ink: #17312e;
   --color-signal: #22c7d6; /* Tenty's aqua: the pulse and the lantern */
   --color-signal-ink: #087380; /* darker aqua, readable as text */
-  --animate-signal: signal 5s ease-in-out var(--delay, 0s) infinite both;
-  --animate-lantern: lantern 5s ease-in-out 1.26s infinite both;
 
-  /* An outline thickens the letters without changing their widths, so nothing shifts. */
+  /* One soft band of aqua, three words wide so it can start and end out of sight. */
+  --background-image-wave: linear-gradient(90deg in oklab,
+    var(--color-ink) 34%,
+    color-mix(in oklab, var(--color-ink), var(--color-signal) 15%) 39%,
+    color-mix(in oklab, var(--color-ink), var(--color-signal) 85%) 46%,
+    var(--color-signal) 50%,
+    color-mix(in oklab, var(--color-ink), var(--color-signal) 85%) 54%,
+    color-mix(in oklab, var(--color-ink), var(--color-signal) 15%) 61%,
+    var(--color-ink) 66%);
+
+  --animate-signal: signal 7s infinite;
+  --animate-lantern: lantern 7s ease-in-out infinite;
+
+  /* The wave crosses the word, then rests out of sight until the loop restarts. */
   @keyframes signal {
-    0%, 36%, 100% { -webkit-text-stroke: 0em currentColor; color: var(--color-ink); }
-    14% { -webkit-text-stroke: 0.018em currentColor; color: var(--color-signal); }
+    0% { background-position: 100% 0; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+    70%, 100% { background-position: 0% 0; }
   }
 
-  /* Same 5s loop as the word, starting as the pulse leaves the last letter. */
+  /* Same loop: the lamp rises as the wave leaves the last letter. */
   @keyframes lantern {
-    0%, 60%, 100% { opacity: 0.3; }
-    16% { opacity: 1; }
+    0%, 30%, 100% { opacity: 0.3; }
+    58% { opacity: 1; }
   }
 }

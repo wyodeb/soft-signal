@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body class="grid min-h-dvh place-items-center overflow-hidden bg-mist font-signal text-ink antialiased selection:bg-signal selection:text-ink">
-  <h1 aria-label="Signaling" class="text-[clamp(3rem,19.5vw,21rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap *:animate-signal motion-reduce:*:animate-none"><span>S</span><span class="[--delay:.14s]">i</span><span class="[--delay:.28s]">g</span><span class="[--delay:.42s]">n</span><span class="[--delay:.56s]">a</span><span class="[--delay:.7s]">l</span><span class="[--delay:.84s]">i</span><span class="[--delay:.98s]">n</span><span class="[--delay:1.12s]">g</span></h1>
+  <h1 class="animate-signal bg-wave bg-size-[300%_100%] bg-position-[100%_0] bg-clip-text px-[0.05em] py-[0.12em] text-[clamp(3rem,19.5vw,21rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-transparent motion-reduce:animate-none">Signaling</h1>
   <!-- Hovering anything marked "lights" turns the lamp up. -->
   <footer class="group fixed">
   <svg aria-hidden="true" viewBox="-46 -46 92 92" class="pointer-events-none fixed bottom-6 left-1/2 size-32 -translate-x-1/2 [@media(max-height:560px)]:hidden">
@@ -26,14 +26,14 @@
       </radialGradient>
     </defs>
     <circle r="46" fill="url(#glow)" class="animate-lantern motion-reduce:animate-none"/>
-    <circle r="46" fill="url(#glow)" class="opacity-0 transition-opacity duration-700 ease-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
-    <circle r="30" fill="url(#glow)" class="opacity-0 transition-opacity duration-700 ease-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
+    <circle r="46" fill="url(#glow)" class="opacity-0 transition-opacity duration-1000 ease-in-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
+    <circle r="30" fill="url(#glow)" class="opacity-0 transition-opacity duration-1000 ease-in-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
     <g class="fill-ink">
       <path d="M-6 -14Q0 -22 6 -14" fill="none" class="stroke-ink" stroke-width="1.6" stroke-linecap="round"/>
       <rect x="-7" y="-12" width="14" height="4" rx="1.5"/>
       <rect x="-6" y="-8" width="12" height="16" rx="3" class="fill-signal stroke-ink" stroke-width="1.6"/>
       <rect x="-3" y="-5" width="6" height="10" rx="2" fill="#e6fbfd" class="animate-lantern motion-reduce:animate-none"/>
-      <rect x="-3" y="-5" width="6" height="10" rx="2" fill="#fff" class="opacity-0 transition-opacity duration-700 ease-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
+      <rect x="-3" y="-5" width="6" height="10" rx="2" fill="#fff" class="opacity-0 transition-opacity duration-1000 ease-in-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
       <rect x="-7" y="8" width="14" height="3" rx="1.5"/>
     </g>
     <circle r="20" fill="transparent" class="lights pointer-events-auto"/>
