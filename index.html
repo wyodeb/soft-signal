@@ -14,7 +14,10 @@
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body class="grid min-h-dvh place-items-center overflow-hidden bg-mist font-signal text-ink antialiased selection:bg-signal selection:text-ink">
-  <h1 class="animate-signal bg-wave bg-size-[300%_100%] bg-position-[100%_0] bg-clip-text px-[0.05em] py-[0.12em] text-[clamp(3rem,19.5vw,21rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-transparent motion-reduce:animate-none">Signaling</h1>
+  <main class="relative animate-lamp text-[clamp(3rem,19.5vw,21rem)] motion-reduce:animate-none">
+    <div aria-hidden="true" class="pointer-events-none absolute top-(--lamp-y) left-(--lamp-x) size-[4em] -translate-1/2 animate-halo bg-halo opacity-0 motion-reduce:animate-none"></div>
+    <h1 class="relative bg-lamplit bg-clip-text px-[0.05em] py-[0.12em] leading-none font-bold tracking-[-0.03em] whitespace-nowrap text-transparent">Signaling</h1>
+  </main>
   <!-- Hovering anything marked "lights" turns the lamp up. -->
   <footer class="group fixed">
   <svg aria-hidden="true" viewBox="-46 -46 92 92" class="pointer-events-none fixed bottom-6 left-1/2 size-32 -translate-x-1/2 [@media(max-height:560px)]:hidden">

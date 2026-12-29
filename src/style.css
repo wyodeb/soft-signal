@@ -15,28 +15,62 @@
   --color-signal: #22c7d6; /* Tenty's aqua: the pulse and the lantern */
   --color-signal-ink: #087380; /* darker aqua, readable as text */
 
-  /* One soft band of aqua, three words wide so it can start and end out of sight. */
-  --background-image-wave: linear-gradient(90deg in oklab,
-    var(--color-ink) 34%,
-    color-mix(in oklab, var(--color-ink), var(--color-signal) 15%) 39%,
-    color-mix(in oklab, var(--color-ink), var(--color-signal) 85%) 46%,
-    var(--color-signal) 50%,
-    color-mix(in oklab, var(--color-ink), var(--color-signal) 85%) 54%,
-    color-mix(in oklab, var(--color-ink), var(--color-signal) 15%) 61%,
-    var(--color-ink) 66%);
+  /* Letters near the lamp pick up its colour and fall back to ink with distance. */
+  --background-image-lamplit: radial-gradient(circle 1.5em at var(--lamp-x) var(--lamp-y) in oklab,
+    var(--color-signal) 0%,
+    color-mix(in oklab, var(--color-ink), var(--color-signal) 88%) 25%,
+    color-mix(in oklab, var(--color-ink), var(--color-signal) 50%) 50%,
+    color-mix(in oklab, var(--color-ink), var(--color-signal) 12%) 78%,
+    var(--color-ink) 100%);
 
-  --animate-signal: signal 7s infinite;
-  --animate-lantern: lantern 7s ease-in-out infinite;
+  /* The light in the air: pale at the centre, fading on a bell curve so no edge shows. */
+  --background-image-halo: radial-gradient(closest-side,
+    rgb(248 255 255 / 0.950) 0%,
+    rgb(241 254 254 / 0.897) 10%,
+    rgb(235 254 254 / 0.757) 20%,
+    rgb(228 253 254 / 0.569) 30%,
+    rgb(222 252 253 / 0.382) 40%,
+    rgb(215 252 252 / 0.228) 50%,
+    rgb(208 251 252 / 0.121) 60%,
+    rgb(202 250 252 / 0.056) 70%,
+    rgb(195 249 251 / 0.022) 80%,
+    rgb(189 249 250 / 0.006) 90%,
+    rgb(188 248 250 / 0.000) 100%);
 
-  /* The wave crosses the word, then rests out of sight until the loop restarts. */
-  @keyframes signal {
-    0% { background-position: 100% 0; animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
-    70%, 100% { background-position: 0% 0; }
+  /* All four share one 13s loop, so keep the durations equal. */
+  --animate-lamp: lamp-pass 13s infinite, lamp-sway 13s ease-in-out infinite;
+  --animate-halo: halo 13s ease-in-out infinite;
+  --animate-lantern: lantern 13s ease-in-out infinite;
+
+  /* The lamp is carried past the word, then stays out of sight until the loop restarts. */
+  @keyframes lamp-pass {
+    0% { --lamp-x: -45%; animation-timing-function: cubic-bezier(0.3, 0.15, 0.7, 0.85); }
+    78%, 100% { --lamp-x: 145%; }
+  }
+  @keyframes lamp-sway {
+    0%, 26%, 52%, 78%, 100% { --lamp-y: 58%; }
+    13%, 39%, 65% { --lamp-y: 40%; }
+  }
+  @keyframes halo {
+    0%, 78%, 100% { opacity: 0; }
+    20%, 58% { opacity: 1; }
   }
 
-  /* Same loop: the lamp rises as the wave leaves the last letter. */
+  /* The lantern below rises as the lamp leaves the last letter. */
   @keyframes lantern {
-    0%, 30%, 100% { opacity: 0.3; }
-    58% { opacity: 1; }
+    0%, 42%, 100% { opacity: 0.3; }
+    70% { opacity: 1; }
   }
+}
+
+/* Registered so the browser can animate them; the word and the halo both follow this one lamp. */
+@property --lamp-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: -45%;
+}
+@property --lamp-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
 }
