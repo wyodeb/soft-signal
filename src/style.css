@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Roboto Flex, latin subset, weight 300 with the opsz and GRAD axes (SIL Open Font License) */
+@font-face {
+  font-family: "Roboto Flex";
+  src: url("/fonts/roboto-flex-latin.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-signal: "Roboto Flex", system-ui, sans-serif;
+  --color-mist: #dfe5e3;
+  --color-ink: #17312e;
+  --color-signal: #e4481f;
+  --animate-signal: signal 5s ease-in-out var(--delay, 0s) infinite both;
+  --color-lantern: #22c7d6; /* Tenty's cyan */
+  --animate-lantern: lantern 5s ease-in-out 1.26s infinite both;
+
+  /* GRAD thickens strokes without changing letter widths, so nothing shifts. */
+  @keyframes signal {
+    0%, 36%, 100% { font-variation-settings: "GRAD" -200; color: var(--color-ink); }
+    14% { font-variation-settings: "GRAD" 150; color: var(--color-signal); }
+  }
+
+  /* Same 5s loop as the word, starting as the pulse leaves the last letter. */
+  @keyframes lantern {
+    0%, 60%, 100% { opacity: 0.3; }
+    16% { opacity: 1; }
+  }
+}

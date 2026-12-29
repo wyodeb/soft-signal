@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soft Signal</title>
+  <meta name="description" content="Soft Signal, the Homo sapiens behind Tenty.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Soft Signal">
+  <meta property="og:description" content="The Homo sapiens behind Tenty.">
+  <meta name="theme-color" content="#dfe5e3">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="grid min-h-dvh place-items-center overflow-hidden bg-mist font-signal text-ink antialiased selection:bg-signal selection:text-mist">
+  <h1 aria-label="Signaling" class="text-[clamp(3rem,25vw,26rem)] leading-none font-light tracking-[-0.045em] whitespace-nowrap *:animate-signal motion-reduce:*:animate-none"><span>S</span><span class="[--delay:.14s]">i</span><span class="[--delay:.28s]">g</span><span class="[--delay:.42s]">n</span><span class="[--delay:.56s]">a</span><span class="[--delay:.7s]">l</span><span class="[--delay:.84s]">i</span><span class="[--delay:.98s]">n</span><span class="[--delay:1.12s]">g</span></h1>
+  <!-- Hovering anything marked "lights" turns the lamp up. -->
+  <footer class="group fixed">
+  <svg aria-hidden="true" viewBox="-46 -46 92 92" class="pointer-events-none fixed bottom-6 left-1/2 size-32 -translate-x-1/2 [@media(max-height:560px)]:hidden">
+    <defs>
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#22c7d6" stop-opacity=".5"/>
+        <stop offset=".4" stop-color="#22c7d6" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#22c7d6" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle r="46" fill="url(#glow)" class="animate-lantern motion-reduce:animate-none"/>
+    <circle r="46" fill="url(#glow)" class="opacity-0 transition-opacity duration-700 ease-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
+    <circle r="30" fill="url(#glow)" class="opacity-0 transition-opacity duration-700 ease-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
+    <g class="fill-ink">
+      <path d="M-6 -14Q0 -22 6 -14" fill="none" class="stroke-ink" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="-7" y="-12" width="14" height="4" rx="1.5"/>
+      <rect x="-6" y="-8" width="12" height="16" rx="3" class="fill-lantern stroke-ink" stroke-width="1.6"/>
+      <rect x="-3" y="-5" width="6" height="10" rx="2" fill="#e6fbfd" class="animate-lantern motion-reduce:animate-none"/>
+      <rect x="-3" y="-5" width="6" height="10" rx="2" fill="#fff" class="opacity-0 transition-opacity duration-700 ease-out group-has-[.lights:hover]:opacity-100 group-has-[.lights:focus-visible]:opacity-100 motion-reduce:transition-none"/>
+      <rect x="-7" y="8" width="14" height="3" rx="1.5"/>
+    </g>
+    <circle r="20" fill="transparent" class="lights pointer-events-auto"/>
+  </svg>
+  <p class="fixed inset-x-0 bottom-6 text-center text-sm font-light text-ink/70">Soft Signal, the Homo sapiens behind <a href="https://tenty.dev/" class="lights -m-3 inline-block rounded-sm p-3 underline decoration-ink/30 underline-offset-4 transition-colors duration-500 hover:text-signal focus-visible:text-signal focus-visible:outline-2 focus-visible:-outline-offset-11 focus-visible:outline-signal">Tenty</a></p>
+  </footer>
+</body>
+</html>
